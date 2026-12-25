@@ -20,8 +20,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AddBox
+import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FileOpen
@@ -80,6 +83,7 @@ fun CircuitsScreen(
     val context = LocalContext.current
     var showSaveDialog by remember { mutableStateOf(false) }
     var showPasteJsonDialog by remember { mutableStateOf(false) }
+    var showApkGuideDialog by remember { mutableStateOf(false) }
     var saveName by remember { mutableStateOf(state.document.name) }
     var saveDesc by remember { mutableStateOf(state.document.description) }
     var pasteJsonDraft by remember { mutableStateOf("") }
@@ -220,7 +224,67 @@ fun CircuitsScreen(
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text("Paste JSON")
                             }
+
+                            OutlinedButton(
+                                onClick = { showApkGuideDialog = true },
+                                modifier = Modifier.testTag("open_apk_guide_button")
+                            ) {
+                                Icon(Icons.Filled.Android, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Get APK Guide")
+                            }
                         }
+                    }
+                }
+            }
+
+            // Highlighted APK Download Card
+            item {
+                Card(
+                    onClick = { showApkGuideDialog = true },
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("card_apk_guide")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(40.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Filled.Android,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "How to Download & Install APK",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                            Text(
+                                text = "Step-by-step guide to export the debug APK using AI Studio Settings or GitHub CI.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                            )
+                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
                     }
                 }
             }
@@ -387,5 +451,9 @@ fun CircuitsScreen(
                 TextButton(onClick = { showPasteJsonDialog = false }) { Text("Cancel") }
             }
         )
+    }
+
+    if (showApkGuideDialog) {
+        ApkExportGuideDialog(onDismiss = { showApkGuideDialog = false })
     }
 }
