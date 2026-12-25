@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">GateLab</string>
+    <string name="app_tagline">Offline Logic Gate Simulator</string>
+    <string name="credit_line">Created by Nikesh Thapamagar</string>
+    <string name="nav_simulate">Simulate</string>
+    <string name="nav_analyze">Analyze</string>
+    <string name="nav_circuits">Circuits</string>
+    <string name="nav_learn">Learn</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "GateLab",
+  "description": "Offline Logic Gate Simulator with ANSI/IEEE symbols, truth tables, Boolean expression builder, K-map simplification, sequential flip-flops, and circuit export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
